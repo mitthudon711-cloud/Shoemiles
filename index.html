@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shoe Miles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Shoe Miles">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap">
+<style>
+:root{--bg:#0c0c0d;--card:#161618;--ink:#f5f3ea;--mute:#8d8b82;--line:#2a2a2d;--acc:#ffd60a;--onacc:#0c0c0d;--warn:#ff8a3d;--bad:#ff5d5d;--good:#ffd60a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100%;padding-bottom:84px}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+h1{font-size:28px;letter-spacing:-.02em;margin:6px 0 2px}
+h2{font-size:18px;margin:22px 0 10px}
+p.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.shoe{display:flex;gap:12px}
+.thumb{width:76px;height:76px;border-radius:12px;background:var(--bg);border:1px solid var(--line);object-fit:cover;flex:none;display:grid;place-items:center;color:var(--mute);font-size:28px}
+.grow{flex:1;min-width:0}
+.name{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km{font-size:14px;color:var(--mute);margin-top:2px}
+.bar{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:var(--good)}
+.est{font-size:13px;color:var(--mute);line-height:1.45}
+.est b{color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;color:#0c0c0d}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{width:100%;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:14px;background:var(--acc);color:var(--onacc);margin-top:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc);margin-top:0}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;padding:6px 0;cursor:pointer}
+.link.del{color:var(--bad)}
+.dur{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick{display:flex;align-items:center;gap:12px}
+.pick img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.pick label.file{margin:0;flex:1;text-align:center;border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--mute);font-weight:600;cursor:pointer}
+.pick input[type=file]{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:13px;font-weight:600;color:var(--mute);padding:8px;border-radius:12px;cursor:pointer}
+nav button[aria-current=true]{color:var(--acc);background:var(--bg)}
+.hist{display:flex;gap:12px;align-items:center}
+.hist .thumb{width:52px;height:52px;font-size:20px}
+.big{font-weight:800;font-size:18px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px;line-height:1.5}
+.dd{margin-bottom:12px}.dd>summary{font-size:18px;font-weight:700;padding:12px 2px;cursor:pointer;list-style:none}.dd>summary::-webkit-details-marker{display:none}.dd>summary::before{content:"▸ ";color:var(--acc)}.dd[open]>summary::before{content:"▾ "}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:9}
+:root{color-scheme:dark}
+h1{font-size:32px;font-weight:900;letter-spacing:-.03em}
+h2{font-weight:800}
+.brand{display:flex;align-items:center;gap:12px;margin:4px 0 18px}.brand svg{width:46px;height:46px;flex:none}.brand h1{margin:0;font-size:26px}.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.hero{background:var(--acc);color:#0c0c0d;border-radius:26px;padding:20px 20px 18px;margin-bottom:16px}
+.hero .lab{font-weight:700;font-size:14px;opacity:.7}
+.hero .num{font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:1.05}.hero .num small{font-size:20px;font-weight:800;margin-left:6px;letter-spacing:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:700;font-size:14px}
+.card{border-radius:22px;padding:16px;background:var(--card)}
+.thumb{border-radius:16px;background:#0f0f10}
+.bar{height:12px;border-radius:8px;background:#0c0c0d}
+.btn{border-radius:18px;font-weight:800;padding:16px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input,select{background:#0f0f10;border-radius:14px}
+input:focus,select:focus{border-color:var(--acc)}
+.est b{color:var(--acc)}
+nav{background:rgba(22,22,24,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);gap:6px;padding-top:10px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:16px;font-size:12px;font-weight:700}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{background:var(--acc);color:#0c0c0d}
+.toast{background:var(--acc);color:#0c0c0d}
+.pick label.file{border-color:var(--acc);color:var(--acc)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:14px}.seg button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:9px;border-radius:11px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--acc);color:#0c0c0d}
+.chart{display:flex;gap:6px;height:170px;margin:6px 0 16px}.col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}.col .bw{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end}.col .bw i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#5b4f0c}.col .bw i.now{background:var(--acc)}.col .v{font-size:11px;font-weight:700;height:16px}.col .l{font-size:11px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.tile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}.tile b{display:block;font-size:22px;font-weight:800}.tile span{font-size:12px;color:var(--mute)}
+.col{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.col:active .bw i{opacity:.7}.col:focus-visible{outline:2px solid var(--acc);border-radius:8px}
+.chart.scroll{overflow-x:auto}.chart.scroll .col{min-width:26px}.chart.solid .bw i{background:var(--acc)}
+.day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.day b{font-size:16px}
+.acts{display:flex;gap:10px;margin-top:12px}.acts+.del{align-self:center;margin-top:12px}
+.chip{font:inherit;font-size:14px;font-weight:700;color:var(--acc);background:transparent;border:1.5px solid var(--acc);border-radius:99px;padding:9px 18px;cursor:pointer}.chip:active{background:var(--acc);color:#0c0c0d}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+  <button data-v="shoes"><svg viewBox="0 0 24 24"><path d="M3 17v-4l5-2 3 3h5a4 4 0 0 1 4 4v1H3z"/></svg>Shoes</button>
+  <button data-v="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Log</button>
+  <button data-v="hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+  <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</button>
+</nav>
+<script>
+(function(){
+function mk(full){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100"'+(full?'':' rx="24"')+' fill="#ffd60a"/><rect x="17" y="29" width="66" height="42" rx="21" fill="none" stroke="#0c0c0d" stroke-width="7"/><rect x="31" y="42" width="38" height="16" rx="8" fill="none" stroke="#0c0c0d" stroke-width="5"/><circle cx="83" cy="50" r="7" fill="#0c0c0d"/></svg>'}
+var LOGO=mk(false);
+var KEY='shoemiles.v1', S={shoes:[],runs:[]}, view='shoes', adding=false, editing=null, sel=null, mode='run', period='week', statShoe='all', statOpen=false, detail=null, draft={shoe:'',img:'',photo:''};
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Storage is full. Remove an image or old run.');return false}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function f1(n){return (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+function shoeKm(s){var k=+s.startKm||0;S.runs.forEach(function(r){if(r.shoe===s.id)k+=+r.km});return k}
+function fmtDur(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.round(sec%60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function pace(r){if(!r.sec||!r.km)return '';var p=r.sec/r.km;return Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0')+' /km'}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowT(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var m=420,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.src=fr.result};fr.readAsDataURL(file)}
+
+// Life estimate: average km per day over the last 28 days of this shoe's runs
+function estimate(s){
+  var used=shoeKm(s),life=+s.life||700,left=Math.max(0,life-used),pct=Math.min(100,used/life*100);
+  var since=Date.now()-28*864e5,km=0,first=Date.now();
+  S.runs.forEach(function(r){if(r.shoe!==s.id)return;var t=new Date(r.date+'T12:00').getTime();if(t>=since){km+=+r.km;if(t<first)first=t}});
+  var days=Math.max(7,Math.ceil((Date.now()-first)/864e5)),perDay=km/days,txt;
+  if(left<=0)txt='<b>Worn out.</b> Time to retire this pair.';
+  else if(perDay<=0)txt='<b>'+f1(left)+' km left.</b> Log a few runs to see a retirement date.';
+  else{var d=Math.ceil(left/perDay),dt=new Date(Date.now()+d*864e5);
+    txt='<b>'+f1(left)+' km left</b> at about '+f1(perDay*7)+' km/week. Retire around <b>'+dt.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</b>.'}
+  var st=pct>=100?['Retire','var(--bad)']:pct>=80?['Nearly done','var(--warn)']:['Good','var(--good)'];
+  return {used:used,life:life,pct:pct,txt:txt,st:st};
+}
+
+function thumb(img,ic){return img?'<img class="thumb" alt="" src="'+img+'">':'<div class="thumb" aria-hidden="true">'+ic+'</div>'}
+
+function vShoes(){
+  var wk=Date.now()-7*864e5,rk=0,rn=0,wl=0;
+  S.runs.forEach(function(r){if(new Date(r.date+'T12:00').getTime()<wk)return;if(r.type==='walk')wl+= +r.km;else{rk+= +r.km;rn++}});
+  var h='<div class="brand">'+LOGO+'<div><h1>Shoe Miles</h1><p>Every km, on the right pair.</p></div></div>'
+   +'<div class="hero"><div class="lab">Last 7 days</div><div class="num">'+f1(rk)+'<small>km run</small></div><div class="meta"><span>'+rn+(rn===1?' run':' runs')+'</span><span>'+f1(wl)+' km walked</span><span>'+S.shoes.length+(S.shoes.length===1?' shoe':' shoes')+'</span></div></div>';
+  var es=editing?S.shoes.filter(function(s){return s.id===editing})[0]:null;
+  if(adding||es){
+    h+='<form class="card" id="sf" onsubmit="return false"><b>'+(es?'Edit shoe':'New shoe')+'</b>'
+     +'<label>Name</label><input id="sn" placeholder="e.g. Pegasus 41" maxlength="40" value="'+esc(es?es.name:'')+'">'
+     +'<div class="row"><div><label>Life (km)</label><input id="sl" type="number" inputmode="decimal" value="'+(es?es.life:700)+'" min="50"></div>'
+     +'<div><label>Already run (km)</label><input id="sk" type="number" inputmode="decimal" value="'+(es?es.startKm:0)+'" min="0"></div></div>'
+     +'<label>Photo (optional)</label><div class="pick">'+(draft.img?'<img alt="" src="'+draft.img+'">':'')+'<label class="file">'+(draft.img?'Change photo':'Add photo')+'<input id="si" type="file" accept="image/*"></label></div>'+(draft.img?'<button class="link" id="sx" type="button">Remove photo</button>':'')
+     +'<button class="btn" id="ss">'+(es?'Save changes':'Save shoe')+'</button><button class="link" id="sc" style="width:100%;margin-top:6px">Cancel</button></form>';
+  } else h+='<button class="btn ghost" id="add" style="margin-bottom:16px">Add a shoe</button>';
+  if(!S.shoes.length&&!adding)h+='<div class="empty">No shoes yet.<br>Add your first pair to start tracking.</div>';
+  S.shoes.forEach(function(s){var e=estimate(s);
+    h+='<div class="card"><div class="shoe" data-open="'+s.id+'" role="button" tabindex="0" style="cursor:pointer">'+thumb(s.img,'👟')+'<div class="grow"><div class="name">'+esc(s.name)+'<span class="pill" style="background:'+e.st[1]+'">'+e.st[0]+'</span></div>'
+     +'<div class="km">'+f1(e.used)+' of '+f1(e.life)+' km ('+Math.round(e.pct)+'%)</div><div class="km">Tap to see runs</div></div></div>'
+     +'<div class="bar"><i style="width:'+e.pct+'%;background:'+e.st[1]+'"></i></div><div class="est">'+e.txt+'</div>'
+     +'<div style="display:flex;justify-content:space-between"><span class="acts"><button class="chip" data-log="'+s.id+'">Log a run</button><button class="chip" data-edit="'+s.id+'">Edit</button></span><button class="link del" data-del="'+s.id+'">Delete</button></div></div>'});
+  return h;
+}
+
+function vLog(){
+  var tg='<div class="row" style="margin-bottom:14px"><button class="btn'+(mode==='run'?'':' ghost')+'" data-mode="run" style="margin:0">Run</button><button class="btn'+(mode==='walk'?'':' ghost')+'" data-mode="walk" style="margin:0">Walk</button></div>';
+  if(mode==='walk')return '<h1>Log a walk</h1><p class="sub">Walks don’t count toward shoe life.</p>'+tg+'<form class="card" onsubmit="return false"><label>Distance (km)</label><input id="wk" type="number" inputmode="decimal" step="0.01" min="0" placeholder="e.g. 3.2"><label>Date</label><input id="wd" type="date" value="'+today()+'"><button class="btn" id="wsv">Save walk</button></form>';
+  if(!S.shoes.length)return '<h1>Log a run</h1>'+tg+'<div class="empty">Add a shoe first, then come back to log your run.</div>';
+  if(!draft.shoe||!S.shoes.some(function(s){return s.id===draft.shoe}))draft.shoe=S.shoes[0].id;
+  var h='<h1>Log a run</h1><p class="sub">Distance counts toward the shoe you pick.</p>'+tg+'<form class="card" onsubmit="return false">'
+   +'<label>Shoe</label><select id="rs">'+S.shoes.map(function(s){return '<option value="'+s.id+'"'+(s.id===draft.shoe?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'
+   +'<label>Distance (km)</label><input id="rk" type="number" inputmode="decimal" step="0.01" min="0" placeholder="e.g. 8.5">'
+   +'<div class="row"><div><label>Date</label><input id="rd" type="date" value="'+today()+'"></div><div><label>Start time</label><input id="rt" type="time" value="'+nowT()+'"></div></div>'
+   +'<label>Run time</label><div class="dur"><input id="rh" type="number" inputmode="numeric" min="0" placeholder="hours"><input id="rm" type="number" inputmode="numeric" min="0" max="59" placeholder="min"><input id="rsec" type="number" inputmode="numeric" min="0" max="59" placeholder="sec"></div>'
+   +'<label>Photo (optional)</label><div class="pick">'+(draft.photo?'<img alt="" src="'+draft.photo+'">':'')+'<label class="file">'+(draft.photo?'Change photo':'Add photo')+'<input id="rp" type="file" accept="image/*"></label></div>'
+   +'<button class="btn" id="rsv">Save run</button></form>';
+  return h;
+}
+
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+function vPeriod(){
+  var D=detail,id=D.id,wk=D.wk,A=new Date(D.a),E=new Date(D.b),sh=S.shoes.filter(function(s){return s.id===id})[0],days=[],dm={},t,all=[],byShoe={},km=0,sec=0,pk=0,walk=0,longest=0;
+  for(t=new Date(A);t<E;t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)){var o={d:new Date(t),km:0,n:0,sec:0,w:0,runs:[]};days.push(o);dm[ymd(t)]=o}
+  S.runs.forEach(function(r){var x=dm[r.date];if(!x)return;
+    if(r.type==='walk'){if(id==='all'){x.w+= +r.km;walk+= +r.km}return}
+    if(id!=='all'&&r.shoe!==id)return;
+    x.km+= +r.km;x.n++;x.runs.push(r);km+= +r.km;all.push(r);byShoe[r.shoe]=(byShoe[r.shoe]||0)+ +r.km;
+    if(r.sec){x.sec+= +r.sec;sec+= +r.sec;pk+= +r.km}if(+r.km>longest)longest=+r.km});
+  var rd=days.filter(function(x){return x.km>0}).length,best=Math.max.apply(null,days.map(function(x){return x.km})),pc='—';
+  if(pk&&sec){var p=sec/pk;pc=Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0')+' /km'}
+  var last=new Date(E.getFullYear(),E.getMonth(),E.getDate()-1),fm={day:'numeric',month:'short'};
+  var title=wk?A.toLocaleDateString(undefined,fm)+' to '+last.toLocaleDateString(undefined,fm):A.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  var max=Math.max(1,best),tl=function(v,l){return '<div class="tile"><b>'+v+'</b><span>'+l+'</span></div>'};
+  var h='<button class="link" id="pback">‹ Back</button><h1 style="margin-bottom:2px">'+title+'</h1><p class="sub">'+(wk?'Weekly':'Monthly')+' details for '+esc(sh?sh.name:'all shoes')+'</p>'
+   +'<div class="card"><div class="chart solid'+(wk?'':' scroll')+'">'+days.map(function(x){return '<div class="col"><span class="v">'+(x.km?f1(x.km):'')+'</span><div class="bw"><i style="height:'+(x.km?Math.max(Math.round(x.km/max*100),4):0)+'%"></i></div><span class="l">'+(wk?x.d.toLocaleDateString(undefined,{weekday:'short'}):x.d.getDate())+'</span></div>'}).join('')+'</div>'
+   +'<div class="tiles">'+tl(f1(km)+' km','Distance')+tl(all.length,'Runs')+tl(sec?fmtDur(sec):'—','Run time')+tl(pc,'Avg pace')+tl(longest?f1(longest)+' km':'—','Longest run')+tl(rd+' of '+days.length,'Days with a run')+tl(all.length?f1(km/all.length)+' km':'—','Avg per run')+(id==='all'?tl(f1(walk)+' km','Walked'):tl(best?f1(best)+' km':'—','Best day'))+'</div></div>';
+  var ks=Object.keys(byShoe);
+  if(id==='all'&&ks.length){h+='<h2>By shoe</h2><div class="card">'+ks.sort(function(a,b){return byShoe[b]-byShoe[a]}).map(function(k){var s=S.shoes.filter(function(x){return x.id===k})[0];return '<div class="day"><span>'+esc(s?s.name:'Deleted shoe')+'</span><b>'+f1(byShoe[k])+' km</b></div>'}).join('')+'</div>'}
+  h+='<h2>Day by day</h2>';
+  var act=days.filter(function(x){return x.km>0||x.w>0}).reverse();
+  if(!act.length)h+='<div class="empty">No activity in this period.</div>';
+  act.forEach(function(x){
+    h+='<div class="card"><div class="day"><b>'+x.d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})+'</b><span class="big">'+(x.km?f1(x.km)+' km':'Walk only')+'</span></div>'
+     +x.runs.map(function(r){var s=S.shoes.filter(function(z){return z.id===r.shoe})[0];return '<div class="est">'+esc(s?s.name:'Deleted shoe')+': '+f1(r.km)+' km at '+r.time+(r.sec?', '+fmtDur(r.sec)+' ('+pace(r)+')':'')+'</div>'}).join('')
+     +(x.w?'<div class="est">Walked: '+f1(x.w)+' km</div>':'')+'</div>'});
+  return h;
+}
+
+function statsBlock(id){
+  var wk=period==='week',n=wk?8:6,now=new Date(),B=[],i,a,b;
+  for(i=n-1;i>=0;i--){
+    if(wk){var d0=now.getDate()-((now.getDay()+6)%7)-7*i;a=new Date(now.getFullYear(),now.getMonth(),d0);b=new Date(now.getFullYear(),now.getMonth(),d0+7)}
+    else{a=new Date(now.getFullYear(),now.getMonth()-i,1);b=new Date(now.getFullYear(),now.getMonth()-i+1,1)}
+    B.push({a:a.getTime(),b:b.getTime(),l:a.toLocaleDateString(undefined,wk?{day:'numeric',month:'short'}:{month:'short'}),km:0,n:0,sec:0,pk:0,w:0})}
+  S.runs.forEach(function(r){var t=new Date(r.date+'T12:00').getTime();B.forEach(function(x){if(t<x.a||t>=x.b)return;
+    if(r.type==='walk'){if(id==='all')x.w+= +r.km}
+    else if(id==='all'||r.shoe===id){x.km+= +r.km;x.n++;if(r.sec){x.sec+= +r.sec;x.pk+= +r.km}}})});
+  var cur=B[n-1],prev=B[n-2],max=Math.max.apply(null,B.map(function(x){return x.km}).concat(1)),dif=cur.km-prev.km,pc='—';
+  if(cur.pk&&cur.sec){var p=cur.sec/cur.pk;pc=Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0')+' /km'}
+  var h='<div class="seg"><button data-period="week" aria-pressed="'+wk+'">Weekly</button><button data-period="month" aria-pressed="'+!wk+'">Monthly</button></div>'
+   +'<div class="chart">'+B.map(function(x,j){var p=Math.round(x.km/max*100);return '<button class="col" data-a="'+x.a+'" data-b="'+x.b+'" data-id="'+id+'" aria-label="Open details for '+x.l+'"><span class="v">'+(x.km?f1(x.km):'')+'</span><div class="bw"><i class="'+(j===n-1?'now':'')+'" style="height:'+(x.km?Math.max(p,4):0)+'%"></i></div><span class="l">'+x.l+'</span></button>'}).join('')+'</div>'
+   +'<div class="est" style="margin-bottom:8px">Tap a bar for day-by-day details.</div><div class="est" style="margin-bottom:8px"><b>'+(wk?'This week':'This month')+'</b>: '+(dif>=0?'+':'−')+f1(Math.abs(dif))+' km vs last '+(wk?'week':'month')+'</div>'
+   +'<div class="tiles"><div class="tile"><b>'+f1(cur.km)+' km</b><span>Distance</span></div><div class="tile"><b>'+cur.n+'</b><span>Runs</span></div>'
+   +'<div class="tile"><b>'+(cur.sec?fmtDur(cur.sec):'—')+'</b><span>Run time</span></div><div class="tile"><b>'+pc+'</b><span>Avg pace</span></div></div>';
+  if(id==='all')h+='<div class="est">Walked this '+(wk?'week':'month')+': <b>'+f1(cur.w)+' km</b> (not counted in shoe life)</div>';
+  return h;
+}
+
+function vStats(){
+  var h='<h1>Stats</h1>';
+  if(!S.runs.length)return h+'<div class="empty">Log a few runs to see your weekly and monthly stats.</div>';
+  if(statShoe!=='all'&&!S.shoes.some(function(s){return s.id===statShoe}))statShoe='all';
+  return h+'<select id="ssel" style="margin-bottom:14px"><option value="all">All shoes (overall)</option>'+S.shoes.map(function(s){return '<option value="'+s.id+'"'+(s.id===statShoe?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select><div class="card">'+statsBlock(statShoe)+'</div>';
+}
+
+function vShoe(){
+  var s=S.shoes.filter(function(x){return x.id===sel})[0];
+  if(!s){view='shoes';return vShoes()}
+  var e=estimate(s),rs=S.runs.filter(function(r){return r.shoe===s.id&&r.type!=='walk'}).sort(function(a,b){return (b.date+b.time)<(a.date+a.time)?-1:1});
+  var h='<button class="link" id="back">‹ All shoes</button><div class="card"><div class="shoe">'+thumb(s.img,'👟')+'<div class="grow"><div class="name">'+esc(s.name)+'<span class="pill" style="background:'+e.st[1]+'">'+e.st[0]+'</span></div><div class="km">'+f1(e.used)+' of '+f1(e.life)+' km ('+Math.round(e.pct)+'%)</div>'+((+s.startKm)>0?'<div class="km">Includes '+f1(+s.startKm)+' km before tracking</div>':'')+'</div></div>'
+   +'<div class="bar"><i style="width:'+e.pct+'%;background:'+e.st[1]+'"></i></div><div class="est">'+e.txt+'</div>'
+   +'<div style="display:flex;justify-content:space-between"><span class="acts"><button class="chip" data-log="'+s.id+'">Log a run</button><button class="chip" data-edit="'+s.id+'">Edit shoe</button></span></div></div>';
+  h+='<details class="dd" id="sd"'+(statOpen?' open':'')+'><summary>Stats</summary><div class="card">'+statsBlock(s.id)+'</div></details>';
+  h+='<details class="dd" open><summary>Run history ('+rs.length+')</summary>';
+  if(!rs.length)h+='<div class="empty">No runs on this pair yet.</div>';
+  rs.forEach(function(r){
+    h+='<div class="card hist">'+thumb(r.photo,'🏃')+'<div class="grow"><div class="big">'+f1(r.km)+' km</div><div class="est">'+new Date(r.date+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' at '+r.time+(r.sec?'<br>'+fmtDur(r.sec)+' ('+pace(r)+')':'')+'</div></div><button class="link del" data-rd="'+r.id+'">Delete</button></div>'});
+  h+='</details>';
+  var ws=S.runs.filter(function(r){return r.type==='walk'}).sort(function(a,b){return b.date<a.date?-1:1});
+  h+='<details class="dd"><summary>Walk history ('+ws.length+')</summary><p class="sub">Walks aren’t tied to a shoe and don’t count toward its life.</p>';
+  if(!ws.length)h+='<div class="empty">No walks logged yet.</div>';
+  ws.forEach(function(r){
+    h+='<div class="card hist">'+thumb('','🚶')+'<div class="grow"><div class="big">'+f1(r.km)+' km</div><div class="est">'+new Date(r.date+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</div></div><button class="link del" data-rd="'+r.id+'">Delete</button></div>'});
+  h+='</details>';
+  return h;
+}
+
+function vHist(){
+  var h='<h1>History</h1>';
+  if(!S.runs.length)return h+'<div class="empty">No runs logged yet.</div>';
+  var runs=S.runs.filter(function(r){return r.type!=='walk'}),walks=S.runs.filter(function(r){return r.type==='walk'});
+  var sum=function(a){return a.reduce(function(t,r){return t+ +r.km},0)};
+  h+='<p class="sub">Running: '+runs.length+' runs, '+f1(sum(runs))+' km. Walking: '+walks.length+' walks, '+f1(sum(walks))+' km.</p>';
+  S.runs.slice().sort(function(a,b){return (b.date+(b.time||''))<(a.date+(a.time||''))?-1:1}).forEach(function(r){
+    var s=S.shoes.filter(function(x){return x.id===r.shoe})[0];
+    h+='<div class="card hist">'+thumb(r.photo,r.type==='walk'?'🚶':'🏃')+'<div class="grow"><div class="big">'+f1(r.km)+' km</div><div class="km">'+esc(r.type==='walk'?'Walk':s?s.name:'Deleted shoe')+'</div>'
+     +'<div class="est">'+new Date(r.date+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+(r.time?' at '+r.time:'')+(r.sec?'<br>'+fmtDur(r.sec)+' ('+pace(r)+')':'')+'</div></div>'
+     +'<button class="link del" data-rd="'+r.id+'" aria-label="Delete run">Delete</button></div>'});
+  return h;
+}
+
+function render(){
+  var a=document.getElementById('app');
+  a.innerHTML=view==='shoes'?vShoes():view==='period'?vPeriod():view==='shoe'?vShoe():view==='stats'?vStats():view==='log'?vLog():vHist();
+  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.v===(view==='shoe'?'shoes':view==='period'?'stats':view))});
+  bind();
+}
+function go(v){view=v;adding=false;editing=null;render();window.scrollTo(0,0)}
+
+function bind(){
+  var $=function(i){return document.getElementById(i)};
+  if($('add'))$('add').onclick=function(){adding=true;editing=null;draft.img='';render()};
+  if($('sc'))$('sc').onclick=function(){adding=false;editing=null;draft.img='';render()};
+  if($('si'))$('si').onchange=function(e){var f=e.target.files[0];if(!f)return;var n=$('sn').value,l=$('sl').value,k=$('sk').value;shrink(f,function(d){draft.img=d;render();$('sn').value=n;$('sl').value=l;$('sk').value=k})};
+  if($('ss'))$('ss').onclick=function(){var n=$('sn').value.trim();if(!n){toast('Enter a shoe name');return}
+    var es=editing&&S.shoes.filter(function(s){return s.id===editing})[0],life=+$('sl').value||700,sk=+$('sk').value||0;
+    if(es){var bk=JSON.stringify(es);es.name=n;es.life=life;es.startKm=sk;es.img=draft.img;
+      if(save()){editing=null;draft.img='';render();toast('Changes saved')}else Object.assign(es,JSON.parse(bk));return}
+    S.shoes.push({id:uid(),name:n,life:life,startKm:sk,img:draft.img});
+    if(save()){adding=false;draft.img='';render();toast('Shoe saved')}else S.shoes.pop()};
+  document.querySelectorAll('[data-log]').forEach(function(b){b.onclick=function(){draft.shoe=b.dataset.log;mode='run';go('log')}});
+  document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete shoe and its runs';return}
+    var id=b.dataset.del;S.shoes=S.shoes.filter(function(s){return s.id!==id});S.runs=S.runs.filter(function(r){return r.shoe!==id});save();render()}});
+  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again';return}
+    var id=b.dataset.rd;S.runs=S.runs.filter(function(r){return r.id!==id});save();render()}});
+  document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){var s=S.shoes.filter(function(x){return x.id===b.dataset.edit})[0];if(!s)return;editing=s.id;adding=false;draft.img=s.img||'';view='shoes';render();window.scrollTo(0,0)}});
+  document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){sel=b.dataset.open;view='shoe';adding=false;editing=null;render();window.scrollTo(0,0)};b.onkeydown=function(e){if(e.key==='Enter')b.click()}});
+  if($('back'))$('back').onclick=function(){go('shoes')};
+  if($('sx'))$('sx').onclick=function(){var n=$('sn').value,l=$('sl').value,k=$('sk').value;draft.img='';render();$('sn').value=n;$('sl').value=l;$('sk').value=k};
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){mode=b.dataset.mode;render()}});
+  if($('wsv'))$('wsv').onclick=function(){var km=parseFloat($('wk').value);if(!(km>0)){toast('Enter the distance in km');return}
+    S.runs.push({id:uid(),type:'walk',km:km,date:$('wd').value||today()});
+    if(save()){go('hist');toast('Walk saved')}else S.runs.pop()};
+  document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){detail={a:+b.dataset.a,b:+b.dataset.b,id:b.dataset.id,wk:period==='week',from:view};view='period';render();window.scrollTo(0,0)}});
+  if($('pback'))$('pback').onclick=function(){view=detail.from;render();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-period]').forEach(function(b){b.onclick=function(){period=b.dataset.period;render()}});
+  if($('ssel'))$('ssel').onchange=function(){statShoe=this.value;render()};
+  if($('sd'))$('sd').ontoggle=function(){statOpen=this.open};
+  if($('rs'))$('rs').onchange=function(){draft.shoe=this.value};
+  if($('rp'))$('rp').onchange=function(e){var f=e.target.files[0];if(!f)return;var v={k:$('rk').value,d:$('rd').value,t:$('rt').value,h:$('rh').value,m:$('rm').value,s:$('rsec').value};
+    shrink(f,function(d){draft.photo=d;render();$('rk').value=v.k;$('rd').value=v.d;$('rt').value=v.t;$('rh').value=v.h;$('rm').value=v.m;$('rsec').value=v.s})};
+  if($('rsv'))$('rsv').onclick=function(){var km=parseFloat($('rk').value);
+    if(!(km>0)){toast('Enter the distance in km');return}
+    var sec=(+$('rh').value||0)*3600+(+$('rm').value||0)*60+(+$('rsec').value||0);
+    var r={id:uid(),shoe:$('rs').value,km:km,date:$('rd').value||today(),time:$('rt').value||nowT(),sec:sec,photo:draft.photo};
+    S.runs.push(r);if(save()){draft.photo='';go('shoes');toast('Run saved')}else S.runs.pop()};
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+load();render();
+})();
+</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+</body>
+</html>
